@@ -1,0 +1,500 @@
+package com.weaponstats;
+
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataContainer;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class TemplateItem {
+    
+    private final Plugin plugin;
+    private final NamespacedKey templateItemKey;
+    
+    public TemplateItem(Plugin plugin) {
+        this.plugin = plugin;
+        this.templateItemKey = new NamespacedKey(plugin, template_item_type);
+    }
+    
+    /**
+     * Создает шаблон для отслеживания убийств
+     */
+    public ItemStack createKillsTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Отслеживание убийств);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на оружии,);
+        lore.add(чтобы начать отслеживать убийства игроков);
+        lore.add();
+        lore.add(Наведите шаблон на оружие в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, kills);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания урона
+     */
+    public ItemStack createDamageTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Отслеживание урона);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на оружии,);
+        lore.add(чтобы начать отслеживать нанесенный урон);
+        lore.add();
+        lore.add(Наведите шаблон на оружие в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, damage);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания потраченной прочности
+     */
+    public ItemStack createDurabilityTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Потраченная прочность);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на инструментах и броне,);
+        lore.add(чтобы отслеживать потраченную прочность);
+        lore.add();
+        lore.add(Наведите шаблон на предмет в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, durability);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания сломанных блоков
+     */
+    public ItemStack createBlocksBrokenTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Сломанные блоки);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на кирке, лопате или топоре,);
+        lore.add(чтобы отслеживать количество сломанных блоков);
+        lore.add();
+        lore.add(Наведите шаблон на инструмент в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, blocks_broken);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания вспаханных блоков
+     */
+    public ItemStack createBlocksTilledTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Вспаханные блоки);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на мотыге,);
+        lore.add(чтобы отслеживать количество вспаханных блоков);
+        lore.add();
+        lore.add(Наведите шаблон на мотыгу в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, blocks_tilled);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания времени полёта
+     */
+    public ItemStack createFlightTimeTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Время полёта);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на элитре,);
+        lore.add(чтобы отслеживать общее время полёта);
+        lore.add();
+        lore.add(Наведите шаблон на элитру в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, flight_time);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания пойманных предметов
+     */
+    public ItemStack createItemsCaughtTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Пойманные предметы);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на удочке,);
+        lore.add(чтобы отслеживать количество пойманных предметов);
+        lore.add();
+        lore.add(Наведите шаблон на удочку в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, items_caught);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания выпущенных стрел
+     */
+    public ItemStack createArrowsShotTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Выпущенные стрелы);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на луке,);
+        lore.add(чтобы отслеживать количество выпущенных стрел);
+        lore.add();
+        lore.add(Наведите шаблон на лук в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, arrows_shot);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания прыжков
+     */
+    public ItemStack createJumpsTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Количество прыжков);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на ботинках,);
+        lore.add(чтобы отслеживать количество прыжков);
+        lore.add();
+        lore.add(Наведите шаблон на ботинки в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, jumps);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Создает шаблон для отслеживания полученного урона броней
+     */
+    public ItemStack createArmorDamageTemplate() {
+        ItemStack template = new ItemStack(Material.PAPER);
+        ItemMeta meta = template.getItemMeta();
+        if (meta == null) {
+            return template;
+        }
+        
+        meta.setDisplayName(Шаблон: Полученный урон);
+        
+        List<String> lore = new ArrayList<>();
+        lore.add(Используйте этот шаблон на броне,);
+        lore.add(чтобы отслеживать полученный урон);
+        lore.add();
+        lore.add(Наведите шаблон на броню в инвентаре для применения);
+        
+        meta.setLore(lore);
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        container.set(templateItemKey, PersistentDataType.STRING, armor_damage);
+        
+        template.setItemMeta(meta);
+        return template;
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном убийств
+     */
+    public boolean isKillsTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return kills.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном урона
+     */
+    public boolean isDamageTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return damage.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном прочности
+     */
+    public boolean isDurabilityTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return durability.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном сломанных блоков
+     */
+    public boolean isBlocksBrokenTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return blocks_broken.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном вспаханных блоков
+     */
+    public boolean isBlocksTilledTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return blocks_tilled.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном времени полёта
+     */
+    public boolean isFlightTimeTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return flight_time.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном пойманных предметов
+     */
+    public boolean isItemsCaughtTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return items_caught.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном выпущенных стрел
+     */
+    public boolean isArrowsShotTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return arrows_shot.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном прыжков
+     */
+    public boolean isJumpsTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return jumps.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет шаблоном полученного урона
+     */
+    public boolean isArmorDamageTemplate(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return false;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return false;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        String type = container.get(templateItemKey, PersistentDataType.STRING);
+        return armor_damage.equals(type);
+    }
+    
+    /**
+     * Проверяет, является ли предмет любым шаблоном
+     */
+    public boolean isTemplate(ItemStack item) {
+        return isKillsTemplate(item) || isDamageTemplate(item) || isDurabilityTemplate(item) ||
+               isBlocksBrokenTemplate(item) || isBlocksTilledTemplate(item) || isFlightTimeTemplate(item) ||
+               isItemsCaughtTemplate(item) || isArrowsShotTemplate(item) || isJumpsTemplate(item) ||
+               isArmorDamageTemplate(item);
+    }
+    
+    /**
+     * Получает тип шаблона
+     */
+    public String getTemplateType(ItemStack item) {
+        if (item == null || item.getType() != Material.PAPER) {
+            return null;
+        }
+        
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) {
+            return null;
+        }
+        
+        PersistentDataContainer container = meta.getPersistentDataContainer();
+        return container.get(templateItemKey, PersistentDataType.STRING);
+    }
+}

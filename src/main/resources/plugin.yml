@@ -1,0 +1,123 @@
+name: WeaponStatsPlugin
+version: 1.0.0
+main: com.weaponstats.WeaponStatsPlugin
+api-version: 1.21
+author: glgqqe
+description: Plugin for tracking weapon and tool statistics with multiple templates per item
+
+commands:
+  weaponstats:
+    description: Apply weapon statistics templates
+    usage: /<command> [kills|damage|durability|blocks|tilled|flight|fishing|arrows|jumps|armor]
+    aliases: [ws, wstats]
+    permission: weaponstats.command.use
+    permission-message: §cУ вас нет прав на использование этой команды!
+
+permissions:
+  weaponstats.*:
+    description: Все права плагина WeaponStats
+    default: op
+    children:
+      weaponstats.command.*: true
+      weaponstats.craft.*: true
+      weaponstats.use.*: true
+  weaponstats.command.*:
+    description: Все команды плагина
+    default: op
+    children:
+      weaponstats.command.use: true
+      weaponstats.command.kills: true
+      weaponstats.command.damage: true
+      weaponstats.command.durability: true
+      weaponstats.command.blocks_broken: true
+      weaponstats.command.blocks_tilled: true
+      weaponstats.command.flight_time: true
+      weaponstats.command.items_caught: true
+      weaponstats.command.arrows_shot: true
+      weaponstats.command.jumps: true
+      weaponstats.command.armor_damage: true
+  weaponstats.command.use:
+    description: Использование команды /weaponstats
+    default: op
+  weaponstats.command.kills:
+    description: Получение шаблона отслеживания убийств через команду
+    default: op
+  weaponstats.command.damage:
+    description: Получение шаблона отслеживания урона через команду
+    default: op
+  weaponstats.command.durability:
+    description: Получение шаблона отслеживания прочности через команду
+    default: op
+  weaponstats.command.blocks_broken:
+    description: Получение шаблона отслеживания сломанных блоков через команду
+    default: op
+  weaponstats.command.blocks_tilled:
+    description: Получение шаблона отслеживания вспаханных блоков через команду
+    default: op
+  weaponstats.command.flight_time:
+    description: Получение шаблона отслеживания времени полёта через команду
+    default: op
+  weaponstats.command.items_caught:
+    description: Получение шаблона отслеживания пойманных предметов через команду
+    default: op
+  weaponstats.command.arrows_shot:
+    description: Получение шаблона отслеживания выпущенных стрел через команду
+    default: op
+  weaponstats.command.jumps:
+    description: Получение шаблона отслеживания прыжков через команду
+    default: op
+  weaponstats.command.armor_damage:
+    description: Получение шаблона отслеживания полученного урона через команду
+    default: op
+  weaponstats.craft.*:
+    description: Все крафты плагина
+    default: true
+    children:
+      weaponstats.craft.kills: true
+      weaponstats.craft.damage: true
+      weaponstats.craft.durability: true
+      weaponstats.craft.blocks_broken: true
+      weaponstats.craft.blocks_tilled: true
+      weaponstats.craft.flight_time: true
+      weaponstats.craft.items_caught: true
+      weaponstats.craft.arrows_shot: true
+      weaponstats.craft.jumps: true
+      weaponstats.craft.armor_damage: true
+  weaponstats.craft.kills:
+    description: Крафт шаблона отслеживания убийств
+    default: true
+  weaponstats.craft.damage:
+    description: Крафт шаблона отслеживания урона
+    default: true
+  weaponstats.craft.durability:
+    description: Крафт шаблона отслеживания прочности
+    default: true
+  weaponstats.craft.blocks_broken:
+    description: Крафт шаблона отслеживания сломанных блоков
+    default: true
+  weaponstats.craft.blocks_tilled:
+    description: Крафт шаблона отслеживания вспаханных блоков
+    default: true
+  weaponstats.craft.flight_time:
+    description: Крафт шаблона отслеживания времени полёта
+    default: true
+  weaponstats.craft.items_caught:
+    description: Крафт шаблона отслеживания пойманных предметов
+    default: true
+  weaponstats.craft.arrows_shot:
+    description: Крафт шаблона отслеживания выпущенных стрел
+    default: true
+  weaponstats.craft.jumps:
+    description: Крафт шаблона отслеживания прыжков
+    default: true
+  weaponstats.craft.armor_damage:
+    description: Крафт шаблона отслеживания полученного урона
+    default: true
+  weaponstats.use.*:
+    description: Использование шаблонов
+    default: true
+    children:
+      weaponstats.use.template: true
+  weaponstats.use.template:
+    description: Применение шаблонов на предметы
+    default: true
